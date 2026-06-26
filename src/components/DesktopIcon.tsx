@@ -1,28 +1,29 @@
+import { Href, router } from "expo-router";
 import {
-    Image,
-    ImageSourcePropType,
-    Pressable,
-    StyleSheet,
-    Text,
-    ViewStyle,
+  Image,
+  ImageSourcePropType,
+  Pressable,
+  StyleSheet,
+  Text,
+  ViewStyle,
 } from "react-native";
 
 type DesktopIconProps = {
   title: string;
   icon: ImageSourcePropType;
-  onPress: () => void;
+  route: Href;
   style?: ViewStyle;
 };
 
 export default function DesktopIcon({
   title,
   icon,
-  onPress,
+  route,
   style,
 }: DesktopIconProps) {
   return (
     <Pressable
-      onPress={onPress}
+      onPress={() => router.push(route)}
       style={({ pressed }) => [
         styles.container,
         style,

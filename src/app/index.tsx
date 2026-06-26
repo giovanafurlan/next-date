@@ -10,7 +10,7 @@ export default function Index() {
           key={item.title}
           title={item.title}
           icon={item.icon}
-          onPress={() => console.log(item.title)}
+          route={item.route}
           style={{ left: item.left, top: item.top }}
         />
       ))}
